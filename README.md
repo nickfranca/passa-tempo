@@ -1,25 +1,14 @@
 
-# Setup Docker Para Projetos Laravel (8, 9, 10 ou 11)
-[Assine a Academy, e Seja VIP!](https://academy.especializati.com.br)
+# Setup Docker Para Projeto Usando Laravel (8, 9, 10 ou 11)
 
 ### Passo a passo
 Clone Repositório
 ```sh
-git clone https://github.com/especializati/setup-docker-laravel.git
+git clone https://github.com/nickfranca/instituto-indoor.git
 ```
 
-Clone os Arquivos do Laravel
 ```sh
-git clone https://github.com/laravel/laravel.git app-laravel
-```
-
-
-Copie os arquivos docker-compose.yml, Dockerfile e o diretório docker/ para o seu projeto
-```sh
-cp -rf setup-docker-laravel/* app-laravel/
-```
-```sh
-cd app-laravel/
+cd instituto-indoor/
 ```
 
 
@@ -31,15 +20,15 @@ cp .env.example .env
 
 Atualize as variáveis de ambiente do arquivo .env
 ```dosini
-APP_NAME="Especializa Ti"
-APP_URL=http://localhost:8989
+APP_NAME=Instituto-indoor
+APP_URL=http://localhost
 
 DB_CONNECTION=mysql
 DB_HOST=db
 DB_PORT=3306
-DB_DATABASE=laravel
-DB_USERNAME=root
-DB_PASSWORD=root
+DB_DATABASE=instituto-indoor
+DB_USERNAME=
+DB_PASSWORD=
 
 CACHE_DRIVER=redis
 QUEUE_CONNECTION=redis
@@ -59,7 +48,7 @@ docker-compose up -d
 
 Acessar o container
 ```sh
-docker-compose exec app bash
+docker-compose exec instituto-indoor bash
 ```
 
 
@@ -76,4 +65,4 @@ php artisan key:generate
 
 
 Acessar o projeto
-[http://localhost:8989](http://localhost:8989)
+[http://localhost:9001](http://localhost:9001)
