@@ -41,6 +41,10 @@
             text-align: center;
         }
 
+        .contato{
+            
+        }
+
         section {
             padding: 5rem 0;
         }

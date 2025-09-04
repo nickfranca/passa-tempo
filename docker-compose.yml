@@ -2,7 +2,7 @@ version: "3.7"
 
 services:
     # image project
-    instituto-indoor:
+    passa-tempo:
         build:
             context: .
             dockerfile: Dockerfile
@@ -13,7 +13,7 @@ services:
         depends_on:
             - redis
         networks:
-            - instituto-indoor
+            - passa-tempo
 
     # nginx
     nginx:
@@ -25,14 +25,14 @@ services:
             - ./:/var/www
             - ./docker/nginx/:/etc/nginx/conf.d/
         networks:
-            - instituto-indoor
+            - passa-tempo
 
     # db mysql
     db:
         image: mysql:5.7.22
         restart: unless-stopped
         environment:
-            MYSQL_DATABASE: ${DB_DATABASE:-instituto-indoor}
+            MYSQL_DATABASE: ${DB_DATABASE:-passa-tempo}
             MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
             MYSQL_PASSWORD: ${DB_PASSWORD:-userpass}
             MYSQL_USER: ${DB_USERNAME:-username}
@@ -41,7 +41,7 @@ services:
         ports:
             - "9003:3306"
         networks:
-            - instituto-indoor
+            - passa-tempo
 
     # PHPMyAdmin
     phpmyadmin:
@@ -54,14 +54,14 @@ services:
             PMA_PORT: 3306
             MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-userpass}
         networks:
-            - instituto-indoor
+            - passa-tempo
 
     # redis
     redis:
         image: redis:latest
         networks:
-            - instituto-indoor
+            - passa-tempo
 
 networks:
-    instituto-indoor:
+    passa-tempo:
         driver: bridge

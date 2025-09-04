@@ -52,7 +52,8 @@
     </section>
 
     <!-- Contato -->
-    <section id="contato" class="bg-light">
+    <section id="contato" class="" style="background-color: #2c2c2c;
+            color: #f5fafd;">
         <div class="container">
             <h2 class="text-center mb-4">Fale Conosco</h2>
             <form class="row g-3">
